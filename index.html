@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Il tuo CV Creator Veloce</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#050510;
+color:#00f7ff;
+overflow-x:hidden;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(white 1px, transparent 1px);
+background-size:3px 3px;
+opacity:0.3;
+z-index:-2;
+}
+
+.page-title{
+text-align:center;
+font-size:34px;
+margin-top:25px;
+text-shadow:0 0 20px #00f7ff;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+padding:30px;
+}
+
+.card{
+flex:1;
+min-width:320px;
+margin:15px;
+padding:25px;
+background:rgba(0,0,0,0.85);
+border:2px solid #00f7ff;
+box-shadow:0 0 25px #00f7ff;
+border-radius:15px;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+background:black;
+border:1px solid #00f7ff;
+color:#00f7ff;
+}
+
+.checkbox-group{
+margin-bottom:10px;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+button{
+flex:1;
+padding:10px;
+background:#ff00ff;
+border:none;
+color:white;
+cursor:pointer;
+box-shadow:0 0 15px #ff00ff;
+}
+
+.section-title{
+margin-top:15px;
+border-bottom:1px solid #00f7ff;
+padding-bottom:5px;
+}
+
+.credits{
+text-align:center;
+margin-top:60px;
+padding:30px;
+font-size:15px;
+color:white;
+line-height:1.6;
+border-top:1px solid #444;
+background:#02020a;
+}
+
+@media (max-width:700px){
+
+.container{
+flex-direction:column;
+padding:10px;
+}
+
+.page-title{
+font-size:26px;
+}
+
+}
+
+@media print{
+.stars,.card:first-child,.credits,.page-title{display:none;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="page-title">
+Il tuo CV Creator Veloce
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Inserisci i tuoi dati</h2>
+
+<input id="nome" placeholder="Nome e Cognome">
+<input id="indirizzo" placeholder="Indirizzo">
+<input id="email" placeholder="Email">
+<input id="telefono" placeholder="Telefono">
+
+<div class="checkbox-group">
+<label><input type="checkbox" id="patente"> Patentato</label><br>
+<label><input type="checkbox" id="auto"> Automunito</label>
+</div>
+
+<textarea id="profilo" placeholder="Profilo professionale"></textarea>
+<textarea id="esperienza" placeholder="Esperienza lavorativa"></textarea>
+<textarea id="formazione" placeholder="Formazione"></textarea>
+<textarea id="competenze" placeholder="Competenze"></textarea>
+
+<textarea id="social" placeholder="Canali social (LinkedIn, Portfolio ecc.)"></textarea>
+
+<textarea id="privacy" placeholder="Autorizzo il trattamento dei dati personali ai sensi del GDPR"></textarea>
+
+<div class="buttons">
+
+<button onclick="generaCV()">Genera CV</button>
+<button onclick="scaricaPDF()">Scarica PDF</button>
+<button onclick="condividiPDF()">Condividi PDF</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h1 id="cv_nome"></h1>
+
+<p><strong>Indirizzo:</strong> <span id="cv_indirizzo"></span></p>
+<p><strong>Email:</strong> <span id="cv_email"></span></p>
+<p><strong>Telefono:</strong> <span id="cv_telefono"></span></p>
+<p><strong>Patente:</strong> <span id="cv_patente"></span></p>
+<p><strong>Automunito:</strong> <span id="cv_auto"></span></p>
+
+<div class="section-title">Profilo</div>
+<p id="cv_profilo"></p>
+
+<div class="section-title">Esperienza</div>
+<p id="cv_esperienza"></p>
+
+<div class="section-title">Formazione</div>
+<p id="cv_formazione"></p>
+
+<div class="section-title">Competenze</div>
+<p id="cv_competenze"></p>
+
+<div class="section-title">Canali social</div>
+<p id="cv_social"></p>
+
+<div class="section-title">Autorizzazione trattamento dati</div>
+<p id="cv_privacy"></p>
+
+</div>
+
+</div>
+
+<div class="credits">
+
+<b>Progetto didattico</b><br>
+
+Prof. Giuseppe Salerno<br>
+Studente Oleksandr Semenyuk<br>
+
+ISTITUTO PALMIERI RAMPONE POLO – Benevento<br>
+Anno scolastico 2026<br><br>
+
+Segnalazioni e miglioramenti:<br>
+prof.giu.sale1@gmail.com
+
+</div>
+
+<script>
+
+function generaCV(){
+
+cv_nome.innerText = nome.value
+cv_indirizzo.innerText = indirizzo.value
+cv_email.innerText = email.value
+cv_telefono.innerText = telefono.value
+
+cv_patente.innerText = patente.checked ? "Sì" : "No"
+cv_auto.innerText = auto.checked ? "Sì" : "No"
+
+cv_profilo.innerText = profilo.value
+cv_esperienza.innerText = esperienza.value
+cv_formazione.innerText = formazione.value
+cv_competenze.innerText = competenze.value
+cv_social.innerText = social.value
+cv_privacy.innerText = privacy.value
+
+}
+
+function creaTestoCV(){
+
+return `
+Curriculum Vitae
+
+Nome: ${nome.value}
+Indirizzo: ${indirizzo.value}
+Email: ${email.value}
+Telefono: ${telefono.value}
+
+Patente: ${patente.checked ? "Si":"No"}
+Automunito: ${auto.checked ? "Si":"No"}
+
+Profilo
+${profilo.value}
+
+Esperienza
+${esperienza.value}
+
+Formazione
+${formazione.value}
+
+Competenze
+${competenze.value}
+
+Social
+${social.value}
+`
+
+}
+
+function generaPDF(){
+
+const { jsPDF } = window.jspdf
+let doc = new jsPDF()
+
+let testo = creaTestoCV()
+
+let righe = doc.splitTextToSize(testo,180)
+
+doc.text(righe,15,20)
+
+return doc
+
+}
+
+function scaricaPDF(){
+
+let doc = generaPDF()
+doc.save("curriculum.pdf")
+
+}
+
+async function condividiPDF(){
+
+let doc = generaPDF()
+
+let blob = doc.output("blob")
+
+let file = new File([blob], "curriculum.pdf", {type:"application/pdf"})
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+title:"Curriculum Vitae",
+files:[file]
+})
+
+}catch(e){}
+
+}else{
+
+alert("Condivisione non supportata su questo browser. Il PDF verrà scaricato.")
+scaricaPDF()
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
